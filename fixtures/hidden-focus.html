@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>hidden focus fixture</title>
+  <style>
+    .offscreen {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+    }
+  </style>
+</head>
+<body>
+  <a href="#content">Visible link</a>
+  <a class="offscreen" href="#hidden">Offscreen link</a>
+  <main id="content">
+    <button>Done</button>
+  </main>
+</body>
+</html>

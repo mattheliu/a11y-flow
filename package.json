@@ -1,0 +1,53 @@
+{
+  "name": "a11y-flow",
+  "version": "0.1.0",
+  "description": "CLI for visualizing keyboard focus flow and catching focus regressions.",
+  "type": "module",
+  "bin": {
+    "a11y-flow": "./bin/a11y-flow.js"
+  },
+  "scripts": {
+    "scan": "node ./bin/a11y-flow.js scan",
+    "demo": "node ./bin/a11y-flow.js scan ./examples/demo.html --max-tabs 24 --out reports/demo.html --json reports/demo.json",
+    "demo:baseline": "node ./bin/a11y-flow.js scan ./examples/demo.html --max-tabs 24 --out reports/demo-baseline.html --baseline reports/demo-baseline.json --update-baseline --fail-on none",
+    "demo:config": "node ./bin/a11y-flow.js scan --config ./a11y-flow.config.js --update-baseline --fail-on none",
+    "demo:ci": "node ./bin/a11y-flow.js scan --config ./a11y-flow.config.js --annotation github --step-summary reports/github-step-summary.md --fail-on new",
+    "demo:init": "mkdir -p reports/init-smoke && cd reports/init-smoke && node ../../bin/a11y-flow.js init",
+    "test": "node ./scripts/test-fixtures.js && node ./scripts/test-cli.js",
+    "check": "node --check ./bin/a11y-flow.js && node --check ./src/scanner.js && node --check ./src/report.js && node --check ./src/baseline.js && node --check ./src/config.js && node --check ./src/index-report.js && node --check ./src/markdown.js && node --check ./src/results.js && node --check ./src/rules.js && node --check ./src/sarif.js && node --check ./src/suppression.js && node --check ./scripts/test-fixtures.js && node --check ./scripts/test-cli.js && node --check ./a11y-flow.config.js"
+  },
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "focus",
+    "keyboard",
+    "playwright"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mattheliu/a11y-flow.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mattheliu/a11y-flow/issues"
+  },
+  "homepage": "https://github.com/mattheliu/a11y-flow#readme",
+  "files": [
+    "bin",
+    "src",
+    "docs",
+    "examples",
+    "fixtures",
+    "flows",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "axe-core": "^4.11.4",
+    "playwright": "^1.57.0",
+    "pngjs": "^7.0.0"
+  }
+}

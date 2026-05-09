@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>a11y-flow combobox demo</title>
+  <style>
+    body {
+      margin: 0;
+      color: #1f2937;
+      background: #f7f8fb;
+      font: 16px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px;
+    }
+    input, button {
+      min-height: 40px;
+      padding: 8px 12px;
+      font: inherit;
+    }
+    [role="listbox"] {
+      width: 260px;
+      margin-top: 8px;
+      padding: 6px;
+      background: white;
+      border: 1px solid #cfd6e4;
+      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.18);
+    }
+    [role="option"] {
+      padding: 8px 10px;
+    }
+    [hidden] {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Combobox demo</h1>
+    <label for="city">City</label>
+    <input
+      id="city"
+      role="combobox"
+      aria-expanded="false"
+      aria-controls="city-list"
+      aria-activedescendant="missing-city-option"
+      autocomplete="off"
+      placeholder="Choose a city">
+    <div id="city-list" role="listbox" hidden>
+      <div id="city-sf" role="option">San Francisco</div>
+      <div id="city-ny" role="option">New York</div>
+      <div id="city-la" role="option">Los Angeles</div>
+    </div>
+    <p><button>Continue</button></p>
+  </main>
+  <script>
+    const input = document.querySelector('#city');
+    const listbox = document.querySelector('#city-list');
+    input.addEventListener('focus', () => {
+      input.setAttribute('aria-expanded', 'true');
+      // Intentional issue for the demo: expanded but popup remains hidden.
+    });
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        // Intentional issue for the demo: Escape is ignored.
+      }
+      if (event.key === 'ArrowDown') {
+        input.setAttribute('aria-expanded', 'true');
+        listbox.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>

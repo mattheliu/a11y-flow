@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>a11y-flow demo</title>
+  <style>
+    body {
+      margin: 0;
+      color: #1e293b;
+      font: 16px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f7fa;
+    }
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px;
+    }
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin: 24px 0;
+    }
+    a, button, input {
+      font: inherit;
+    }
+    button, input {
+      min-height: 40px;
+      padding: 8px 12px;
+    }
+    .weak-focus:focus {
+      outline: 0;
+      box-shadow: none;
+    }
+    .offscreen {
+      position: absolute;
+      left: -9999px;
+      top: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .card {
+      background: white;
+      border: 1px solid #d8dee8;
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .card a {
+      display: inline-block;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>a11y-flow demo page</h1>
+    <p>This page intentionally includes a weak focus indicator and an offscreen focusable link.</p>
+
+    <a href="#content">Skip to content</a>
+    <button>Save changes</button>
+    <button class="weak-focus">Weak focus style</button>
+    <a class="offscreen" href="#hidden">Unexpected offscreen focus target</a>
+
+    <div class="toolbar" id="content">
+      <label>
+        Search
+        <input type="search" placeholder="Project name">
+      </label>
+      <button>Filter</button>
+      <a href="#settings">Settings</a>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <h2>Billing</h2>
+        <p>Invoices and payment methods.</p>
+        <a href="#billing">Open</a>
+      </article>
+      <article class="card">
+        <h2>Members</h2>
+        <p>Team access controls.</p>
+        <a href="#members">Open</a>
+      </article>
+      <article class="card">
+        <h2>Deployments</h2>
+        <p>Recent release activity.</p>
+        <a href="#deployments">Open</a>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
